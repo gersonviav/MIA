@@ -1,0 +1,17 @@
+2026-12-03 19:37:53,921 | INFO    | vad.evaluate | Log de ejecución: logs\evaluate_20261203_193753.log
+2026-12-03 19:37:55,151 | INFO    | vad.evaluate | Contexto: {"vad_version": "0.6.0", "python": "3.12.10", "platform": "Windows-11-10.0.26300-SP0", "git_commit": "eab5d8f", "config_file": "configs\\hr320_cnn_v2.yaml", "torch": "2.11.0+cu128", "cuda_available": true, "gpu": "NVIDIA GeForce RTX 5070 Ti"}
+2026-12-03 19:37:55,151 | INFO    | vad.evaluate | Overrides: {'paths.checkpoints_dir': 'artifacts/seeds/cnn_v2/s2', 'paths.reports_dir': 'artifacts/seeds/cnn_v2/s2/reports'}
+2026-12-03 19:37:56,388 | INFO    | vad.inference | Checkpoint artifacts\seeds\cnn_v2\s2\best_model.pth | época 8 | val macro-F1 0.7360 | score_head=local
+2026-12-03 19:37:56,410 | INFO    | vad.evaluate | Evaluando 98 videos de val | anotaciones temporales: 290 | suavizado del score: 5 snippets
+2026-12-03 19:37:57,704 | INFO    | vad.evaluate |   25/98 videos
+2026-12-03 19:37:59,917 | WARNING | vad.evaluate | AUC frame no calculable: faltan anotaciones temporales o videos anómalos con GT.
+2026-12-03 19:37:59,917 | WARNING | vad.evaluate | 58 videos anómalos sin anotación temporal (excluidos del AUC frame)
+2026-12-03 19:37:59,933 | INFO    | vad.evaluate | ============================================================
+2026-12-03 19:37:59,933 | INFO    | vad.evaluate | RESULTADOS (VAL)
+2026-12-03 19:37:59,933 | INFO    | vad.evaluate | Video  | acc 0.7449 | macro-F1 0.7360 | macro AUC 0.8737
+2026-12-03 19:37:59,933 | INFO    | vad.evaluate |   Normal        P 0.943  R 0.825  F1 0.880
+2026-12-03 19:37:59,933 | INFO    | vad.evaluate |   Aggression    P 0.773  R 0.607  F1 0.680
+2026-12-03 19:37:59,933 | INFO    | vad.evaluate |   Theft         P 0.561  R 0.767  F1 0.648
+2026-12-03 19:37:59,933 | INFO    | vad.evaluate | Binario (normal vs anómalo) | acc 0.9082 | recall anomalía 0.966 | especificidad 0.825 | AUC(1-P normal) 0.9401 | AUC(max score) 0.9181
+2026-12-03 19:37:59,933 | INFO    | vad.evaluate | Salidas en artifacts\seeds\cnn_v2\s2\reports\val
+2026-12-03 19:37:59,940 | INFO    | vad.evaluate | 'evaluate' completado en 4.8 s
