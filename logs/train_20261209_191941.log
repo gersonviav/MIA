@@ -1,0 +1,65 @@
+2026-12-09 19:19:41,514 | INFO    | vad.train | Log de ejecución: logs\train_20261209_191941.log
+2026-12-09 19:19:43,975 | INFO    | vad.train | Contexto: {"vad_version": "0.6.0", "python": "3.12.10", "platform": "Windows-11-10.0.26300-SP0", "git_commit": "53cbfc2", "config_file": "configs\\hr320_solo_rgb_v2.yaml", "torch": "2.11.0+cu128", "cuda_available": true, "gpu": "NVIDIA GeForce RTX 5070 Ti"}
+2026-12-09 19:19:43,975 | INFO    | vad.train | Overrides: {'train.seed': 3, 'paths.checkpoints_dir': 'artifacts/seeds/solo_rgb_v2/s3'}
+2026-12-09 19:19:45,573 | INFO    | vad.train | ======================================================================
+2026-12-09 19:19:45,574 | INFO    | vad.train | ENTRENAMIENTO MIL | cuda | snippet=3 frames | 32 segmentos (Transformer) / 128 (scorer) | top-k 0.1·T | seed 3
+2026-12-09 19:19:45,574 | INFO    | vad.train | λ: {'lambda_ent': 0.3, 'lambda_seg': 0.5, 'lambda_smooth': 0.1, 'lambda_rank': 1.0, 'rank_margin': 1.0, 'rank_topk': 3, 'rank_topk_ratio': 0.1, 'lambda_normal': 1.0, 'lambda_topk': 1.0, 'lambda_sparsity': 0.1, 'lambda_score_smooth': 0.1}
+2026-12-09 19:19:45,574 | INFO    | vad.train | ======================================================================
+2026-12-09 19:19:45,575 | INFO    | vad.train | Cargando features...
+2026-12-09 19:19:58,227 | INFO    | vad.dataset |   train: 390 videos | dist {0: 160, 1: 110, 2: 120} | 32 segmentos (Transformer) / 128 (scorer) | snippets/video mediana 87
+2026-12-09 19:20:01,916 | INFO    | vad.dataset |   val: 98 videos | dist {0: 40, 1: 28, 2: 30} | 32 segmentos (Transformer) / 128 (scorer) | snippets/video mediana 85
+2026-12-09 19:20:01,916 | INFO    | vad.train | Pesos CE por clase: {'Normal': 0.8119999766349792, 'Aggression': 1.1820000410079956, 'Theft': 1.0829999446868896}
+2026-12-09 19:20:02,089 | INFO    | vad.train | Parámetros entrenables: 5,405,189
+2026-12-09 19:20:05,635 | INFO    | vad.train | Ép 01 | train 2.8757 {'ce': 0.828, 'ent': 0.283, 'seg': 0.404, 'smooth': 0.003, 'rank': 0.621, 'normal': 0.38, 'topk': 0.295, 'sparsity': 0.063, 'score_smooth': 0.0}
+2026-12-09 19:20:05,635 | INFO    | vad.train |        val F1 0.5083 acc 0.571 | preds [39, 8, 51] | score: sep(max) 0.494 | medio anómalos 0.710 normales 0.178
+2026-12-09 19:20:05,691 | INFO    | vad.train |         → mejor checkpoint (val F1 0.5083)
+2026-12-09 19:20:09,637 | INFO    | vad.train | Ép 02 | train 1.5835 {'ce': 0.421, 'ent': 0.272, 'seg': 0.197, 'smooth': 0.005, 'rank': 0.279, 'normal': 0.139, 'topk': 0.198, 'sparsity': 0.072, 'score_smooth': 0.0}
+2026-12-09 19:20:09,637 | INFO    | vad.train |        val F1 0.7102 acc 0.724 | preds [38, 34, 26] | score: sep(max) 0.498 | medio anómalos 0.718 normales 0.167
+2026-12-09 19:20:09,656 | INFO    | vad.train |         → mejor checkpoint (val F1 0.7102)
+2026-12-09 19:20:10,355 | INFO    | vad.train | Ép 03 | train 1.0687 {'ce': 0.248, 'ent': 0.258, 'seg': 0.113, 'smooth': 0.007, 'rank': 0.192, 'normal': 0.07, 'topk': 0.106, 'sparsity': 0.075, 'score_smooth': 0.001}
+2026-12-09 19:20:10,355 | INFO    | vad.train |        val F1 0.6820 acc 0.694 | preds [36, 18, 44] | score: sep(max) 0.553 | medio anómalos 0.651 normales 0.109
+2026-12-09 19:20:11,013 | INFO    | vad.train | Ép 04 | train 0.8087 {'ce': 0.169, 'ent': 0.23, 'seg': 0.075, 'smooth': 0.012, 'rank': 0.134, 'normal': 0.043, 'topk': 0.069, 'sparsity': 0.075, 'score_smooth': 0.001}
+2026-12-09 19:20:11,013 | INFO    | vad.train |        val F1 0.6952 acc 0.704 | preds [33, 36, 29] | score: sep(max) 0.520 | medio anómalos 0.675 normales 0.135
+2026-12-09 19:20:11,755 | INFO    | vad.train | Ép 05 | train 0.5856 {'ce': 0.118, 'ent': 0.19, 'seg': 0.055, 'smooth': 0.022, 'rank': 0.076, 'normal': 0.02, 'topk': 0.029, 'sparsity': 0.077, 'score_smooth': 0.001}
+2026-12-09 19:20:11,755 | INFO    | vad.train |        val F1 0.7223 acc 0.724 | preds [33, 27, 38] | score: sep(max) 0.554 | medio anómalos 0.704 normales 0.132
+2026-12-09 19:20:11,772 | INFO    | vad.train |         → mejor checkpoint (val F1 0.7223)
+2026-12-09 19:20:12,455 | INFO    | vad.train | Ép 06 | train 0.4447 {'ce': 0.045, 'ent': 0.135, 'seg': 0.02, 'smooth': 0.038, 'rank': 0.071, 'normal': 0.024, 'topk': 0.038, 'sparsity': 0.073, 'score_smooth': 0.001}
+2026-12-09 19:20:12,455 | INFO    | vad.train |        val F1 0.7264 acc 0.735 | preds [38, 30, 30] | score: sep(max) 0.519 | medio anómalos 0.656 normales 0.144
+2026-12-09 19:20:12,491 | INFO    | vad.train |         → mejor checkpoint (val F1 0.7264)
+2026-12-09 19:20:13,190 | INFO    | vad.train | Ép 07 | train 0.3713 {'ce': 0.041, 'ent': 0.093, 'seg': 0.02, 'smooth': 0.05, 'rank': 0.054, 'normal': 0.021, 'topk': 0.016, 'sparsity': 0.076, 'score_smooth': 0.001}
+2026-12-09 19:20:13,190 | INFO    | vad.train |        val F1 0.7028 acc 0.714 | preds [42, 27, 29] | score: sep(max) 0.602 | medio anómalos 0.601 normales 0.099
+2026-12-09 19:20:13,856 | INFO    | vad.train | Ép 08 | train 0.3104 {'ce': 0.039, 'ent': 0.068, 'seg': 0.019, 'smooth': 0.059, 'rank': 0.031, 'normal': 0.007, 'topk': 0.015, 'sparsity': 0.072, 'score_smooth': 0.001}
+2026-12-09 19:20:13,856 | INFO    | vad.train |        val F1 0.7163 acc 0.735 | preds [44, 20, 34] | score: sep(max) 0.629 | medio anómalos 0.620 normales 0.100
+2026-12-09 19:20:14,523 | INFO    | vad.train | Ép 09 | train 0.2534 {'ce': 0.01, 'ent': 0.045, 'seg': 0.006, 'smooth': 0.07, 'rank': 0.024, 'normal': 0.005, 'topk': 0.02, 'sparsity': 0.072, 'score_smooth': 0.001}
+2026-12-09 19:20:14,523 | INFO    | vad.train |        val F1 0.6958 acc 0.714 | preds [43, 24, 31] | score: sep(max) 0.642 | medio anómalos 0.554 normales 0.077
+2026-12-09 19:20:15,190 | INFO    | vad.train | Ép 10 | train 0.2092 {'ce': 0.008, 'ent': 0.039, 'seg': 0.004, 'smooth': 0.069, 'rank': 0.01, 'normal': 0.001, 'topk': 0.006, 'sparsity': 0.071, 'score_smooth': 0.001}
+2026-12-09 19:20:15,190 | INFO    | vad.train |        val F1 0.7158 acc 0.724 | preds [44, 21, 33] | score: sep(max) 0.608 | medio anómalos 0.516 normales 0.053
+2026-12-09 19:20:15,840 | INFO    | vad.train | Ép 11 | train 0.1905 {'ce': 0.003, 'ent': 0.031, 'seg': 0.001, 'smooth': 0.073, 'rank': 0.007, 'normal': 0.001, 'topk': 0.004, 'sparsity': 0.07, 'score_smooth': 0.001}
+2026-12-09 19:20:15,841 | INFO    | vad.train |        val F1 0.6915 acc 0.704 | preds [45, 21, 32] | score: sep(max) 0.590 | medio anómalos 0.560 normales 0.087
+2026-12-09 19:20:16,509 | INFO    | vad.train | Ép 12 | train 0.2457 {'ce': 0.031, 'ent': 0.036, 'seg': 0.015, 'smooth': 0.07, 'rank': 0.015, 'normal': 0.003, 'topk': 0.003, 'sparsity': 0.072, 'score_smooth': 0.001}
+2026-12-09 19:20:16,509 | INFO    | vad.train |        val F1 0.7141 acc 0.724 | preds [42, 19, 37] | score: sep(max) 0.580 | medio anómalos 0.567 normales 0.108
+2026-12-09 19:20:17,174 | INFO    | vad.train | Ép 13 | train 0.2025 {'ce': 0.014, 'ent': 0.029, 'seg': 0.006, 'smooth': 0.072, 'rank': 0.006, 'normal': 0.001, 'topk': 0.004, 'sparsity': 0.069, 'score_smooth': 0.001}
+2026-12-09 19:20:17,190 | INFO    | vad.train |        val F1 0.6647 acc 0.694 | preds [45, 32, 21] | score: sep(max) 0.600 | medio anómalos 0.566 normales 0.076
+2026-12-09 19:20:17,841 | INFO    | vad.train | Ép 14 | train 0.2295 {'ce': 0.025, 'ent': 0.03, 'seg': 0.013, 'smooth': 0.072, 'rank': 0.008, 'normal': 0.0, 'topk': 0.011, 'sparsity': 0.068, 'score_smooth': 0.001}
+2026-12-09 19:20:17,841 | INFO    | vad.train |        val F1 0.7763 acc 0.786 | preds [42, 28, 28] | score: sep(max) 0.566 | medio anómalos 0.592 normales 0.096
+2026-12-09 19:20:17,873 | INFO    | vad.train |         → mejor checkpoint (val F1 0.7763)
+2026-12-09 19:20:18,525 | INFO    | vad.train | Ép 15 | train 0.2001 {'ce': 0.003, 'ent': 0.024, 'seg': 0.001, 'smooth': 0.075, 'rank': 0.013, 'normal': 0.001, 'topk': 0.01, 'sparsity': 0.071, 'score_smooth': 0.001}
+2026-12-09 19:20:18,525 | INFO    | vad.train |        val F1 0.7190 acc 0.735 | preds [43, 27, 28] | score: sep(max) 0.545 | medio anómalos 0.575 normales 0.124
+2026-12-09 19:20:19,246 | INFO    | vad.train | Ép 16 | train 0.1929 {'ce': 0.003, 'ent': 0.022, 'seg': 0.001, 'smooth': 0.076, 'rank': 0.009, 'normal': 0.0, 'topk': 0.013, 'sparsity': 0.068, 'score_smooth': 0.001}
+2026-12-09 19:20:19,246 | INFO    | vad.train |        val F1 0.6739 acc 0.694 | preds [47, 25, 26] | score: sep(max) 0.604 | medio anómalos 0.469 normales 0.068
+2026-12-09 19:20:19,892 | INFO    | vad.train | Ép 17 | train 0.1746 {'ce': 0.001, 'ent': 0.022, 'seg': 0.0, 'smooth': 0.076, 'rank': 0.003, 'normal': 0.0, 'topk': 0.003, 'sparsity': 0.069, 'score_smooth': 0.001}
+2026-12-09 19:20:19,975 | INFO    | vad.train |        val F1 0.6726 acc 0.694 | preds [49, 26, 23] | score: sep(max) 0.604 | medio anómalos 0.512 normales 0.078
+2026-12-09 19:20:20,626 | INFO    | vad.train | Ép 18 | train 0.1765 {'ce': 0.005, 'ent': 0.02, 'seg': 0.002, 'smooth': 0.077, 'rank': 0.004, 'normal': 0.0, 'topk': 0.004, 'sparsity': 0.065, 'score_smooth': 0.001}
+2026-12-09 19:20:20,626 | INFO    | vad.train |        val F1 0.6531 acc 0.684 | preds [44, 34, 20] | score: sep(max) 0.606 | medio anómalos 0.500 normales 0.073
+2026-12-09 19:20:21,309 | INFO    | vad.train | Ép 19 | train 0.1757 {'ce': 0.003, 'ent': 0.019, 'seg': 0.001, 'smooth': 0.076, 'rank': 0.005, 'normal': 0.0, 'topk': 0.007, 'sparsity': 0.063, 'score_smooth': 0.001}
+2026-12-09 19:20:21,310 | INFO    | vad.train |        val F1 0.7127 acc 0.724 | preds [43, 23, 32] | score: sep(max) 0.582 | medio anómalos 0.530 normales 0.116
+2026-12-09 19:20:22,043 | INFO    | vad.train | Ép 20 | train 0.1634 {'ce': 0.001, 'ent': 0.019, 'seg': 0.0, 'smooth': 0.073, 'rank': 0.002, 'normal': 0.0, 'topk': 0.003, 'sparsity': 0.064, 'score_smooth': 0.001}
+2026-12-09 19:20:22,043 | INFO    | vad.train |        val F1 0.7086 acc 0.724 | preds [45, 26, 27] | score: sep(max) 0.616 | medio anómalos 0.474 normales 0.067
+2026-12-09 19:20:22,676 | INFO    | vad.train | Ép 21 | train 0.1657 {'ce': 0.001, 'ent': 0.018, 'seg': 0.0, 'smooth': 0.074, 'rank': 0.004, 'normal': 0.0, 'topk': 0.005, 'sparsity': 0.063, 'score_smooth': 0.001}
+2026-12-09 19:20:22,676 | INFO    | vad.train |        val F1 0.6994 acc 0.714 | preds [44, 27, 27] | score: sep(max) 0.585 | medio anómalos 0.517 normales 0.104
+2026-12-09 19:20:23,361 | INFO    | vad.train | Ép 22 | train 0.1645 {'ce': 0.0, 'ent': 0.02, 'seg': 0.0, 'smooth': 0.074, 'rank': 0.004, 'normal': 0.0, 'topk': 0.004, 'sparsity': 0.061, 'score_smooth': 0.001}
+2026-12-09 19:20:23,361 | INFO    | vad.train |        val F1 0.6622 acc 0.684 | preds [46, 28, 24] | score: sep(max) 0.598 | medio anómalos 0.503 normales 0.071
+2026-12-09 19:20:23,361 | INFO    | vad.train | [EARLY STOPPING] mejor época 14 (F1 0.7763)
+2026-12-09 19:20:23,361 | INFO    | vad.train | Mejor val macro-F1 0.7763 (época 14) | artifacts\seeds\solo_rgb_v2\s3\best_model.pth
+2026-12-09 19:20:23,361 | INFO    | vad.train | Siguiente paso: vad evaluate
+2026-12-09 19:20:23,377 | INFO    | vad.train | 'train' completado en 39.4 s

@@ -1,0 +1,8 @@
+2026-12-09 19:22:32,240 | INFO    | vad.localize | Log de ejecución: logs\localize_20261209_192232.log
+2026-12-09 19:22:34,767 | INFO    | vad.localize | Contexto: {"vad_version": "0.6.0", "python": "3.12.10", "platform": "Windows-11-10.0.26300-SP0", "git_commit": "53cbfc2", "config_file": "configs\\hr320_solo_rgb_v2.yaml", "torch": "2.11.0+cu128", "cuda_available": true, "gpu": "NVIDIA GeForce RTX 5070 Ti"}
+2026-12-09 19:22:34,767 | INFO    | vad.localize | Overrides: {'paths.checkpoints_dir': 'artifacts/seeds/solo_rgb_v2/s5', 'paths.reports_dir': 'artifacts/seeds/solo_rgb_v2/s5/reports'}
+2026-12-09 19:22:35,509 | INFO    | vad.inference | Checkpoint artifacts\seeds\solo_rgb_v2\s5\best_model.pth | época 5 | val macro-F1 0.7517 | score_head=local
+2026-12-09 19:22:35,544 | INFO    | vad.localize | Localizando 203 videos | umbral 0.50 | suavizado 5 snippets | unión de huecos ≤ 3.0 s | anotaciones: 290
+2026-12-09 19:22:40,229 | INFO    | vad.localize | tIoU medio 0.16486191345945453 | videos con tIoU≥0.5 0.03773584905660377 | normales con falsa alarma 0.09333333333333334
+2026-12-09 19:22:40,229 | INFO    | vad.localize | Salidas en artifacts\seeds\solo_rgb_v2\s5\reports\localization_test
+2026-12-09 19:22:40,235 | INFO    | vad.localize | 'localize' completado en 5.5 s

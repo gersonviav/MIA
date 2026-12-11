@@ -1,0 +1,23 @@
+2026-12-09 19:18:15,624 | INFO    | vad.evaluate | Log de ejecución: logs\evaluate_20261209_191815.log
+2026-12-09 19:18:18,087 | INFO    | vad.evaluate | Contexto: {"vad_version": "0.6.0", "python": "3.12.10", "platform": "Windows-11-10.0.26300-SP0", "git_commit": "53cbfc2", "config_file": "configs\\hr320_solo_rgb_v2.yaml", "torch": "2.11.0+cu128", "cuda_available": true, "gpu": "NVIDIA GeForce RTX 5070 Ti"}
+2026-12-09 19:18:18,088 | INFO    | vad.evaluate | Overrides: {'paths.checkpoints_dir': 'artifacts/seeds/solo_rgb_v2/s1', 'paths.reports_dir': 'artifacts/seeds/solo_rgb_v2/s1/reports'}
+2026-12-09 19:18:21,348 | INFO    | vad.inference | Checkpoint artifacts\seeds\solo_rgb_v2\s1\best_model.pth | época 8 | val macro-F1 0.7548 | score_head=local
+2026-12-09 19:18:21,390 | INFO    | vad.evaluate | Evaluando 203 videos de test | anotaciones temporales: 290 | suavizado del score: 5 snippets
+2026-12-09 19:18:22,423 | INFO    | vad.evaluate |   25/203 videos
+2026-12-09 19:18:23,090 | INFO    | vad.evaluate |   50/203 videos
+2026-12-09 19:18:23,807 | INFO    | vad.evaluate |   75/203 videos
+2026-12-09 19:18:24,457 | INFO    | vad.evaluate |   100/203 videos
+2026-12-09 19:18:24,994 | INFO    | vad.evaluate |   125/203 videos
+2026-12-09 19:18:26,345 | INFO    | vad.evaluate |   150/203 videos
+2026-12-09 19:18:27,142 | INFO    | vad.evaluate |   175/203 videos
+2026-12-09 19:18:27,825 | INFO    | vad.evaluate |   200/203 videos
+2026-12-09 19:18:29,505 | INFO    | vad.evaluate | ============================================================
+2026-12-09 19:18:29,506 | INFO    | vad.evaluate | RESULTADOS (TEST)
+2026-12-09 19:18:29,506 | INFO    | vad.evaluate | Video  | acc 0.8177 | macro-F1 0.6661 | macro AUC 0.8645
+2026-12-09 19:18:29,506 | INFO    | vad.evaluate |   Normal        P 0.924  R 0.887  F1 0.905
+2026-12-09 19:18:29,507 | INFO    | vad.evaluate |   Aggression    P 0.333  R 0.700  F1 0.452
+2026-12-09 19:18:29,507 | INFO    | vad.evaluate |   Theft         P 0.684  R 0.605  F1 0.642
+2026-12-09 19:18:29,507 | INFO    | vad.evaluate | Binario (normal vs anómalo) | acc 0.8621 | recall anomalía 0.792 | especificidad 0.887 | AUC(1-P normal) 0.8896 | AUC(max score) 0.8965
+2026-12-09 19:18:29,507 | INFO    | vad.evaluate | Frame  | AUC 0.8151 | AP 0.3402 | AUC solo anómalos 0.6104 | 870,440 frames
+2026-12-09 19:18:29,508 | INFO    | vad.evaluate | Salidas en artifacts\seeds\solo_rgb_v2\s1\reports\test
+2026-12-09 19:18:29,509 | INFO    | vad.evaluate | 'evaluate' completado en 11.4 s

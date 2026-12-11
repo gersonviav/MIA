@@ -1,0 +1,24 @@
+2026-12-09 18:14:46,327 | INFO    | vad.train | Log de ejecución: logs\train_20261209_181446.log
+2026-12-09 18:15:02,716 | INFO    | vad.train | Contexto: {"vad_version": "0.6.0", "python": "3.12.10", "platform": "Windows-11-10.0.26300-SP0", "git_commit": "53cbfc2", "config_file": "configs\\hr320_solo_rgb_v2.yaml", "torch": "2.11.0+cu128", "cuda_available": true, "gpu": "NVIDIA GeForce RTX 5070 Ti"}
+2026-12-09 18:15:02,718 | INFO    | vad.train | Overrides: {'train.seed': 1, 'paths.checkpoints_dir': 'artifacts/seeds/solo_rgb_v2/s1'}
+2026-12-09 18:15:14,281 | INFO    | vad.train | ======================================================================
+2026-12-09 18:15:14,284 | INFO    | vad.train | ENTRENAMIENTO MIL | cuda | snippet=3 frames | 32 segmentos (Transformer) / 128 (scorer) | top-k 0.1·T | seed 1
+2026-12-09 18:15:14,285 | INFO    | vad.train | λ: {'lambda_ent': 0.3, 'lambda_seg': 0.5, 'lambda_smooth': 0.1, 'lambda_rank': 1.0, 'rank_margin': 1.0, 'rank_topk': 3, 'rank_topk_ratio': 0.1, 'lambda_normal': 1.0, 'lambda_topk': 1.0, 'lambda_sparsity': 0.1, 'lambda_score_smooth': 0.1}
+2026-12-09 18:15:14,285 | INFO    | vad.train | ======================================================================
+2026-12-09 18:15:14,285 | INFO    | vad.train | Cargando features...
+2026-12-09 18:15:30,476 | INFO    | vad.dataset |   train: 390 videos | dist {0: 160, 1: 110, 2: 120} | 32 segmentos (Transformer) / 128 (scorer) | snippets/video mediana 87
+2026-12-09 18:15:34,836 | INFO    | vad.dataset |   val: 98 videos | dist {0: 40, 1: 28, 2: 30} | 32 segmentos (Transformer) / 128 (scorer) | snippets/video mediana 85
+2026-12-09 18:15:34,866 | INFO    | vad.train | Pesos CE por clase: {'Normal': 0.8119999766349792, 'Aggression': 1.1820000410079956, 'Theft': 1.0829999446868896}
+2026-12-09 18:15:34,877 | ERROR   | vad.train | Error no controlado en 'train'
+Traceback (most recent call last):
+  File "E:\deepl\MIA\src\vad\cli.py", line 88, in main
+    run_train(cfg)
+  File "E:\deepl\MIA\src\vad\train.py", line 139, in run_train
+    model = build_model(cfg, device)
+            ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\deepl\MIA\src\vad\inference.py", line 33, in build_model
+    return SnippetMIL(*feature_dims(cfg), cfg, num_classes=len(cfg["preprocess"]["class_to_idx"])).to(device)
+                       ^^^^^^^^^^^^^^^^^
+  File "E:\deepl\MIA\src\vad\inference.py", line 27, in feature_dims
+    raise FileNotFoundError(f"No existe {idx}. Ejecuta: vad extract")
+FileNotFoundError: No existe data\processed\features\convnext_s_t_diff_320_solo_rgb\index.json. Ejecuta: vad extract
